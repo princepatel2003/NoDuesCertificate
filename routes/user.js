@@ -68,7 +68,8 @@ router.post("/signup",wrapAsync(async(req,res,next)=>{
     // const email=user.email;
   
   // Check if the email domain is "reck.ac.in"
-  if (email && email.endsWith("@reck.ac.in")) {
+  // if (email && email.endsWith("@reck.ac.in")) {
+  if (email ){
   
     // Send verification email
     const verificationToken = generateVerificationToken(); // A function that generates a token
@@ -135,7 +136,8 @@ router.post(
     passport.authenticate("user-local", async (err, user) => {
       if (err) return next(err);
       
-      if (user && user.email.endsWith("@reck.ac.in") ) {
+      // if (user && user.email.endsWith("@reck.ac.in") ) {
+      if(user){
         await req.login(user, (err) => {
           if (err) return next(err);
           req.flash("success", "Welcome back, User!");
